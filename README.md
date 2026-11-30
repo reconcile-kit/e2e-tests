@@ -73,6 +73,7 @@ make e2e
 | `e2e/operator_test.go` | полный контур с оператором: события Redis, обновление spec и конфликт версий, ошибки/паники/RequeueAfter, рестарт, шардирование, несколько kind, дочерние ресурсы, RemoteClient, параллельные воркеры, graceful shutdown, ошибки конфигурации |
 | `e2e/contract_test.go` | HTTP-контракт state-manager: коды ответов, версии, лейблы, удаление, list и label selector |
 | `e2e/events_test.go` | события в Redis Streams и их обработка информером |
+| `e2e/cache_*_test.go` | версия и spec следующего worker после задержанного ответа UpdateStatus, пересоздание под тем же именем, перечитывание после 409 и запоздалый GET ребёнка с 404 |
 | `e2e/chaos_test.go` | рестарт state-manager и Redis под работающим оператором (только фаза `no-auth`) |
 | `e2e/auth_test.go`, `e2e/auth_more_test.go` | авторизация (только фаза `auth`) |
 | `fixtures/e2e-operator/**/*_test.go` | unit-тесты фикстуры и поведения `api` (без стенда) |
@@ -91,6 +92,7 @@ make e2e
 
 ```bash
 E2E_PHASES=no-auth E2E_RUN='TestE2E_' make e2e
+E2E_RUN='^TestE2E_Cache' make e2e
 E2E_KNOWN_BUGS=1 make e2e
 ```
 
